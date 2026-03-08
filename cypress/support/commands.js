@@ -23,3 +23,24 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('login', () => {
+
+    return cy.request({
+        method: 'POST',
+        url: '/login',
+        body: {
+            email: Cypress.env('email'),
+            password: Cypress.env('password')
+        }
+
+    }).then((response) => {
+
+        expect(response.status).to.eq(200)
+        expect(response.body).to.have.property('authorization')
+
+        return response.body.authorization
+
+    })
+
+})
